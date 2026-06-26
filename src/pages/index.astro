@@ -1,11 +1,143 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Strip from '../components/Strip.astro';
+import Intro from '../components/Intro.astro';
+import Fleet from '../components/Fleet.astro';
+import FeatureShowcase from '../components/FeatureShowcase.astro';
+import Gallery from '../components/Gallery.astro';
+import Process from '../components/Process.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Footer from '../components/Footer.astro';
+import QuoteModal from '../components/QuoteModal.astro';
 ---
-
 <Layout>
-	<Welcome />
+  <div class="site">
+    <Nav />
+    <Hero />
+    <Strip />
+    <Intro />
+    <Fleet />
+    <FeatureShowcase />
+    <Gallery />
+    <Process />
+    <Testimonials />
+    <Faq />
+    <CtaBand />
+    <Footer />
+    <QuoteModal />
+  </div>
 </Layout>
+
+<script>
+  // ---- Quote modal ----
+  const modal = document.querySelector<HTMLElement>('[data-modal]');
+  const form = document.querySelector<HTMLFormElement>('[data-quote-form]');
+  const success = document.querySelector<HTMLElement>('[data-quote-success]');
+  const modalTitle = document.querySelector<HTMLElement>('[data-modal-title]');
+
+  function openModal() {
+    if (!modal) return;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (form && success && modalTitle) {
+      form.hidden = false;
+      success.hidden = true;
+      modalTitle.textContent = 'Cotiza tu Legacy';
+      form.reset();
+    }
+  }
+
+  document.querySelectorAll('[data-quote-open]').forEach((b) =>
+    b.addEventListener('click', openModal)
+  );
+  document.querySelectorAll('[data-modal-close]').forEach((b) =>
+    b.addEventListener('click', closeModal)
+  );
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
+  });
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (success && modalTitle) {
+      form.hidden = true;
+      success.hidden = false;
+      modalTitle.textContent = 'Gracias';
+    }
+  });
+
+  // ---- Fleet filter ----
+  const filterWrap = document.querySelector('[data-fleet-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-fleet-grid] [data-segment]');
+  filterWrap?.querySelectorAll<HTMLButtonElement>('[data-segment]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const seg = btn.dataset.segment;
+      filterWrap.querySelectorAll('[data-segment]').forEach((b) =>
+        b.setAttribute('aria-selected', String(b === btn))
+      );
+      cards.forEach((card) => {
+        card.style.display = seg === 'Todos' || card.dataset.segment === seg ? '' : 'none';
+      });
+    })
+  );
+
+  // ---- Feature showcase ----
+  const featImg = document.querySelector<HTMLImageElement>('[data-feature-img]');
+  const featTitle = document.querySelector<HTMLElement>('[data-feature-title]');
+  const featNum = document.querySelector<HTMLElement>('[data-feature-num]');
+  document.querySelectorAll<HTMLButtonElement>('[data-feature-btn]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-feature-btn]').forEach((b) =>
+        b.setAttribute('aria-selected', String(b === btn))
+      );
+      if (featImg) {
+        featImg.src = btn.dataset.img || '';
+        featImg.alt = btn.dataset.title || '';
+      }
+      if (featTitle) featTitle.textContent = btn.dataset.title || '';
+      if (featNum) featNum.textContent = String(Number(btn.dataset.index) + 1).padStart(2, '0');
+    })
+  );
+
+  // ---- FAQ accordion ----
+  document.querySelectorAll<HTMLButtonElement>('[data-faq-head]').forEach((head) =>
+    head.addEventListener('click', () => {
+      const acc = head.closest('.icc-acc') as HTMLElement | null;
+      if (!acc) return;
+      const isOpen = acc.dataset.open === 'true';
+      document.querySelectorAll<HTMLElement>('[data-faq] .icc-acc').forEach((a) => {
+        a.dataset.open = 'false';
+        a.querySelector('[data-faq-head]')?.setAttribute('aria-expanded', 'false');
+        a.querySelector<HTMLElement>('.icc-acc__body')?.toggleAttribute('hidden', true);
+      });
+      if (!isOpen) {
+        acc.dataset.open = 'true';
+        head.setAttribute('aria-expanded', 'true');
+        acc.querySelector<HTMLElement>('.icc-acc__body')?.toggleAttribute('hidden', false);
+      }
+    })
+  );
+
+  // ---- Mobile menu ----
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const mobileMenu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+  burger?.addEventListener('click', () => {
+    if (mobileMenu) mobileMenu.hidden = !mobileMenu.hidden;
+  });
+  mobileMenu?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      if (mobileMenu) mobileMenu.hidden = true;
+    })
+  );
+</script>

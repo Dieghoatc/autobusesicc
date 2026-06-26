@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__col footer__brand">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+        <img src="/assets/logo/icc-emblem.png" alt="" />
+        <span class="nav__wm" style="font-size:16px">AUTOBUSES<small>I · C · C ·</small></span>
+      </div>
+      <p style="color:var(--text-muted);font-size:14px;line-height:1.7;max-width:32ch">
+        Carrocerías para transporte de pasajeros. Calidad por una pasión, hecha en Colombia.
+      </p>
+      <div class="social" style="margin-top:18px">
+        <a href="#" aria-label="Facebook"><Icon name="facebook" size={17} /></a>
+        <a href="#" aria-label="Instagram"><Icon name="instagram" size={17} /></a>
+        <a href="#" aria-label="WhatsApp"><Icon name="whatsapp" size={17} /></a>
+        <a href="#" aria-label="YouTube"><Icon name="youtube" size={17} /></a>
+      </div>
+    </div>
+    <div class="footer__col">
+      <h5>Compañía</h5>
+      <a href="#">Nosotros</a>
+      <a href="#">Planta</a>
+      <a href="#">Trabaja con nosotros</a>
+      <a href="#">Noticias</a>
+    </div>
+    <div class="footer__col">
+      <h5>Productos</h5>
+      <a href="#">Legacy</a>
+      <a href="#">Intermunicipal</a>
+      <a href="#">Turismo</a>
+      <a href="#">Urbano</a>
+    </div>
+    <div class="footer__col">
+      <h5>Contacto</h5>
+      <p><Icon name="pin" size={14} /> &nbsp;Pereira, Risaralda · Colombia</p>
+      <p><Icon name="phone" size={14} /> &nbsp;313 720 5856</p>
+      <p><Icon name="mail" size={14} /> &nbsp;info@autobusesicc.com</p>
+      <button class="icc-btn icc-btn--outline icc-btn--sm" style="margin-top:14px" data-quote-open>Solicitar cotización</button>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© 2025 AutoBuses I.C.C. — Todos los derechos reservados.</span>
+    <span>Calidad por una pasión.</span>
+  </div>
+</footer>

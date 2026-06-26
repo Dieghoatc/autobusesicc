@@ -1,0 +1,23 @@
+---
+import { FAQS } from '../data/site.js';
+---
+<section class="section container" id="contacto">
+  <div class="faq-wrap">
+    <div>
+      <span class="icc-eyebrow icc-eyebrow--line"><span class="icc-eyebrow__line"></span><span class="icc-eyebrow__node"></span><span>Preguntas</span></span>
+      <h2 class="sec-title" style="margin-top:14px">¿Tienes <span class="gold">dudas?</span></h2>
+      <p class="sec-sub" style="margin-top:14px">Resolvemos las preguntas más frecuentes sobre cotización, chasís y entrega.</p>
+    </div>
+    <div data-faq>
+      {FAQS.map((f, i) => (
+        <div class="icc-acc" data-open={i === 0 ? 'true' : 'false'}>
+          <button class="icc-acc__head" aria-expanded={i === 0 ? 'true' : 'false'} data-faq-head>
+            <span>{f.q}</span>
+            <span class="icc-acc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg></span>
+          </button>
+          <div class="icc-acc__body" hidden={i !== 0}>{f.a}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

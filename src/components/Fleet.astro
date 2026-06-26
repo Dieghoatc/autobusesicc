@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import { FLEET, SEGMENTS } from '../data/site.js';
+---
+<section class="section container" id="flota">
+  <div class="sec-head">
+    <span class="icc-eyebrow icc-eyebrow--line"><span class="icc-eyebrow__line"></span><span class="icc-eyebrow__node"></span><span>Nuestra flota</span></span>
+    <div class="sec-head__top">
+      <h2 class="sec-title">Encuentra tu <span class="gold">Legacy</span></h2>
+      <div class="fleet-filter" data-fleet-filter>
+        {SEGMENTS.map((s, i) => (
+          <button class="icc-tab" aria-selected={i === 0 ? 'true' : 'false'} data-segment={s}>{s}</button>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="fleet-grid" data-fleet-grid>
+    {FLEET.map((f) => (
+      <article class="icc-vehicle" data-segment={f.segment}>
+        <div class="icc-vehicle__media">
+          <img src={f.img} alt={f.name} />
+          {f.tag && <span class="icc-vehicle__tag"><span class="icc-badge icc-badge--gold">{f.tag}</span></span>}
+        </div>
+        <div class="icc-vehicle__body">
+          <div>
+            <div class="icc-vehicle__name">{f.name}</div>
+            <div class="icc-vehicle__sub">{f.cls}</div>
+          </div>
+          <div class="icc-vehicle__specs">
+            <span class="icc-spec"><span class="icc-spec__ic"><Icon name="seat" size={15} /></span><span>{f.seats} asientos</span></span>
+            <span class="icc-spec"><span class="icc-spec__ic"><Icon name="ruler" size={15} /></span><span>{f.length}</span></span>
+            <span class="icc-spec"><span class="icc-spec__ic"><Icon name="fuel" size={15} /></span><span>{f.fuel}</span></span>
+          </div>
+          <div class="icc-vehicle__foot">
+            <div class="icc-vehicle__price"><small>Disponible</small><b>Cotización</b></div>
+            <button class="icc-btn icc-btn--dark icc-btn--sm" data-quote-open>Solicitar</button>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+---
+<div class="modal-backdrop" data-modal hidden>
+  <div class="modal" data-modal-dialog>
+    <div class="modal__head">
+      <span class="modal__title" data-modal-title>Cotiza tu Legacy</span>
+      <button class="modal__close" data-modal-close aria-label="Cerrar"><Icon name="close" size={18} /></button>
+    </div>
+
+    <form class="modal__body" data-quote-form>
+      <div class="modal__row">
+        <label class="icc-field"><span class="icc-field__label">Nombre</span>
+          <input class="icc-input" required placeholder="Tu nombre" /></label>
+        <label class="icc-field"><span class="icc-field__label">Teléfono</span>
+          <input class="icc-input" required placeholder="313 720 5856" /></label>
+      </div>
+      <label class="icc-field"><span class="icc-field__label">Correo</span>
+        <input class="icc-input" type="email" required placeholder="tucorreo@empresa.com" /></label>
+      <div class="modal__row">
+        <label class="icc-field"><span class="icc-field__label">Modelo</span>
+          <select class="icc-input icc-select"><option>Legacy</option><option>Legacy Turismo</option><option>Legacy Urbano</option><option>Legacy Carga</option></select></label>
+        <label class="icc-field"><span class="icc-field__label">Capacidad</span>
+          <select class="icc-input icc-select"><option>28 asientos</option><option>32 asientos</option><option>40 asientos</option><option>46 asientos</option></select></label>
+      </div>
+      <label class="icc-field"><span class="icc-field__label">Mensaje</span>
+        <textarea class="icc-input" rows="3" placeholder="Cuéntanos sobre tu operación…"></textarea></label>
+      <button class="icc-btn icc-btn--primary icc-btn--block icc-btn--lg" type="submit">Enviar solicitud</button>
+    </form>
+
+    <div class="modal__body" data-quote-success hidden>
+      <div style="display:grid;place-items:center;gap:12px;padding:12px 0 6px">
+        <div class="icc-feature__ic" style="width:54px;height:54px"><Icon name="check" size={26} /></div>
+        <p style="color:var(--text-secondary);text-align:center">
+          Recibimos tu solicitud. Un asesor te contactará en menos de 24 horas.
+        </p>
+        <button class="icc-btn icc-btn--primary" data-modal-close>Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+---
+import { STEPS } from '../data/site.js';
+---
+<section class="section container" style="background:var(--surface)">
+  <div class="sec-head"><div class="sec-head__top"><div>
+    <span class="icc-eyebrow icc-eyebrow--line"><span class="icc-eyebrow__line"></span><span class="icc-eyebrow__node"></span><span>Así trabajamos</span></span>
+    <h2 class="sec-title" style="margin-top:14px">De la idea a la <span class="gold">ruta</span></h2>
+  </div></div></div>
+  <div class="process">
+    {STEPS.map((s) => (
+      <div class="step">
+        <div class="step__n">{s.n}</div>
+        <div class="step__t">{s.t}</div>
+        <div class="step__d">{s.d}</div>
+      </div>
+    ))}
+  </div>
+</section>

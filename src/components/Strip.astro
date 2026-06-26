@@ -1,0 +1,9 @@
+---
+import { CHASSIS } from '../data/site.js';
+---
+<div class="strip">
+  <div class="container strip__inner">
+    <span class="strip__label">Carrozamos sobre</span>
+    {CHASSIS.map((c) => <span class="strip__logo">{c}</span>)}
+  </div>
+</div>

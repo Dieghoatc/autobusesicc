@@ -1,0 +1,63 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Nosotros from '../components/Nosotros.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Footer from '../components/Footer.astro';
+import QuoteModal from '../components/QuoteModal.astro';
+---
+<Layout title="AutoBuses I.C.C. — Nuestra empresa" description="Conoce AutoBuses I.C.C.: misión, visión e historia. Más de dos décadas carrozando con pasión el transporte de pasajeros en Colombia.">
+  <div class="site">
+    <Nav current="/nosotros" />
+    <Nosotros />
+    <CtaBand />
+    <Footer />
+    <QuoteModal />
+  </div>
+</Layout>
+
+<script>
+  // ---- Quote modal ----
+  const modal = document.querySelector<HTMLElement>('[data-modal]');
+  const form = document.querySelector<HTMLFormElement>('[data-quote-form]');
+  const success = document.querySelector<HTMLElement>('[data-quote-success]');
+  const modalTitle = document.querySelector<HTMLElement>('[data-modal-title]');
+
+  function openModal() {
+    if (!modal) return;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (form && success && modalTitle) {
+      form.hidden = false;
+      success.hidden = true;
+      modalTitle.textContent = 'Cotiza tu Legacy';
+      form.reset();
+    }
+  }
+
+  document.querySelectorAll('[data-quote-open]').forEach((b) => b.addEventListener('click', openModal));
+  document.querySelectorAll('[data-modal-close]').forEach((b) => b.addEventListener('click', closeModal));
+  modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal && !modal.hidden) closeModal(); });
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (success && modalTitle) {
+      form.hidden = true;
+      success.hidden = false;
+      modalTitle.textContent = 'Gracias';
+    }
+  });
+
+  // ---- Mobile menu ----
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const mobileMenu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+  burger?.addEventListener('click', () => { if (mobileMenu) mobileMenu.hidden = !mobileMenu.hidden; });
+  mobileMenu?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => { if (mobileMenu) mobileMenu.hidden = true; })
+  );
+</script>

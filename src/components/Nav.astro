@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { NAV_LINKS } from '../data/site.js';
+interface Props { current?: string; }
+const { current = '/' } = Astro.props;
+---
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="nav__brand" href="#inicio">
+      <img src="/assets/logo/icc-emblem.png" alt="AutoBuses ICC" />
+      <span class="nav__wm">AUTOBUSES<small>I · C · C ·</small></span>
+    </a>
+    <nav class="nav__links">
+      {NAV_LINKS.map((l) => (
+        <a href={l.href} class={l.href === current ? 'is-active' : ''}>{l.label}</a>
+      ))}
+    </nav>
+    <div class="nav__right">
+      <button class="nav__icon" aria-label="Buscar"><Icon name="search" size={18} /></button>
+      <button class="icc-btn icc-btn--primary icc-btn--sm" data-quote-open>Cotizar</button>
+      <button class="nav__icon nav__burger" aria-label="Menú" data-burger><Icon name="menu" size={18} /></button>
+    </div>
+  </div>
+  <nav class="nav__mobile" data-mobile-menu hidden>
+    {NAV_LINKS.map((l) => <a href={l.href}>{l.label}</a>)}
+  </nav>
+</header>

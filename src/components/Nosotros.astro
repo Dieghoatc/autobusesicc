@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import { MISSION, VISION, HISTORY } from '../data/site.js';
+---
+<!-- Page header -->
+<section class="page-head">
+  <div class="page-head__glow"></div>
+  <div class="container">
+    <span class="icc-eyebrow icc-eyebrow--line"><span class="icc-eyebrow__line"></span><span class="icc-eyebrow__node"></span><span>Nuestra empresa</span></span>
+    <h1 class="page-head__title">Conoce <span class="gold">AutoBuses I.C.C.</span></h1>
+    <p class="page-head__sub">Más de dos décadas carrozando con pasión el transporte de pasajeros en Colombia. Calidad por una pasión.</p>
+  </div>
+</section>
+
+<!-- Misión / Visión -->
+<section class="section container">
+  <div class="mv-grid">
+    <article class="icc-card icc-card--hover mv-card">
+      <div class="icc-card__body">
+        <div class="mv-card__ic"><Icon name="aero" size={26} /></div>
+        <h2 class="mv-card__title">Nuestra <span class="gold">misión</span></h2>
+        <p class="mv-card__text">{MISSION}</p>
+      </div>
+    </article>
+    <article class="icc-card icc-card--hover mv-card">
+      <div class="icc-card__body">
+        <div class="mv-card__ic"><Icon name="shield" size={26} /></div>
+        <h2 class="mv-card__title">Nuestra <span class="gold">visión</span></h2>
+        <p class="mv-card__text">{VISION}</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Historia / timeline -->
+<section class="section container" style="background:var(--surface)">
+  <div class="sec-head"><div class="sec-head__top"><div>
+    <span class="icc-eyebrow icc-eyebrow--line"><span class="icc-eyebrow__line"></span><span class="icc-eyebrow__node"></span><span>Trayectoria</span></span>
+    <h2 class="sec-title" style="margin-top:14px">Nuestra <span class="gold">historia</span></h2>
+  </div></div></div>
+  <ol class="timeline">
+    {HISTORY.map((h) => (
+      <li class="tl-item">
+        <div class="tl-marker"><span class="tl-year">{h.year}</span></div>
+        <div class="tl-card icc-card">
+          <div class="tl-card__media"><img src={h.img} alt={`AutoBuses I.C.C. ${h.year}`} /></div>
+          <div class="tl-card__body">
+            <span class="tl-card__year">{h.year}</span>
+            <p class="tl-card__text">{h.text}</p>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

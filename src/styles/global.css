@@ -1,0 +1,734 @@
+/* ===========================================================================
+   AutoBuses I.C.C. — Fonts
+   SUBSTITUTIONS (flagged to client): the brand uses a wide squared techy
+   display for the LEGACY wordmark, a heavy condensed grotesque for promo
+   headlines, and a humanist sans for body. Closest Google Fonts matches:
+     - Michroma         -> wide squared display wordmark (LEGACY-style)
+     - Saira Condensed  -> heavy condensed promo headlines (CAPACIDAD/POTENCIA)
+     - Saira            -> body + UI (technical/automotive humanist sans)
+   =========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Michroma&family=Saira:wght@300;400;500;600;700&family=Saira+Condensed:wght@500;600;700;800&family=Saira+Semi+Condensed:wght@500;600;700&display=swap');
+/* ===========================================================================
+   AutoBuses I.C.C. — Color tokens
+   Gold-on-black metallic identity. Dark-first; gold is the single brand hue,
+   red is a rare accent (taillight / lateral stripe).
+   =========================================================================== */
+:root {
+  /* --- Brand gold ramp (metallic amber) --- */
+  --gold-50:  #FCF4DC;
+  --gold-100: #F7E4AE;
+  --gold-200: #F2D177;
+  --gold-300: #EFC451;   /* bright LEGACY wordmark gold */
+  --gold-400: #E5A92E;
+  --gold-500: #D99A2B;   /* core brand gold */
+  --gold-600: #C2841E;
+  --gold-700: #9E6815;
+  --gold-800: #744B10;
+  --gold-900: #4A300A;
+
+  /* --- Ink / neutral ramp (near-black to white, faint warm-cool) --- */
+  --ink-950: #0A0A0B;    /* page base */
+  --ink-900: #111113;    /* surface */
+  --ink-850: #161618;    /* elevated surface */
+  --ink-800: #1C1C20;    /* raised card */
+  --ink-700: #2A2A2F;    /* hairline-strong / divider */
+  --ink-600: #3A3A41;
+  --ink-500: #54545C;
+  --ink-400: #7C7C86;
+  --ink-300: #A6A6B0;
+  --ink-200: #CBCBD2;
+  --ink-100: #E7E7EB;
+  --ink-50:  #F4F4F6;
+  --white:   #FFFFFF;
+  --black:   #000000;
+
+  /* --- Accents (use sparingly) --- */
+  --red-400: #E5483B;    /* taillight bright */
+  --red-500: #D32A2A;    /* lateral stripe red */
+  --red-600: #A81F1F;
+
+  /* --- Functional --- */
+  --green-500: #2FAE66;
+  --amber-500: var(--gold-500);
+  --info-500:  #3A86C8;
+
+  /* =========================================================================
+     SEMANTIC ALIASES  (use these in components, not the raw ramps)
+     ========================================================================= */
+
+  /* Surfaces */
+  --surface-base:     var(--ink-950);
+  --surface:          var(--ink-900);
+  --surface-raised:   var(--ink-850);
+  --surface-card:     var(--ink-800);
+  --surface-inverted: var(--ink-50);
+
+  /* Text */
+  --text-primary:   #F4F4F6;
+  --text-secondary: var(--ink-300);
+  --text-muted:     var(--ink-400);
+  --text-disabled:  var(--ink-500);
+  --text-on-gold:   #1A1206;   /* dark ink for text on gold fills */
+  --text-inverted:  var(--ink-900);
+
+  /* Brand */
+  --brand:        var(--gold-500);
+  --brand-bright: var(--gold-300);
+  --brand-deep:   var(--gold-700);
+  --brand-contrast: var(--text-on-gold);
+
+  /* Borders */
+  --border-subtle:  rgba(255, 255, 255, 0.07);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-strong:  rgba(255, 255, 255, 0.20);
+  --border-gold:    rgba(217, 154, 43, 0.55);
+  --border-gold-strong: var(--gold-500);
+
+  /* Accent */
+  --accent:       var(--red-500);
+  --accent-bright:var(--red-400);
+
+  /* Focus ring */
+  --ring: rgba(239, 196, 81, 0.55);
+}
+/* ===========================================================================
+   AutoBuses I.C.C. — Typography tokens
+   =========================================================================== */
+:root {
+  /* --- Families --- */
+  --font-display: 'Michroma', 'Saira Condensed', system-ui, sans-serif;   /* wide squared wordmark / hero brand */
+  --font-heading: 'Saira Condensed', 'Saira', system-ui, sans-serif;       /* punchy uppercase headlines */
+  --font-body:    'Saira', system-ui, -apple-system, sans-serif;           /* body + UI */
+  --font-mono:    'Saira Semi Condensed', ui-monospace, monospace;         /* specs / numeric labels */
+
+  /* --- Fluid type scale (rem) --- */
+  --text-2xs: 0.6875rem;  /* 11px - micro labels */
+  --text-xs:  0.75rem;    /* 12px */
+  --text-sm:  0.875rem;   /* 14px */
+  --text-base:1rem;       /* 16px */
+  --text-md:  1.125rem;   /* 18px */
+  --text-lg:  1.375rem;   /* 22px */
+  --text-xl:  1.75rem;    /* 28px */
+  --text-2xl: 2.25rem;    /* 36px */
+  --text-3xl: 3rem;       /* 48px */
+  --text-4xl: 4rem;       /* 64px */
+  --text-5xl: 5.5rem;     /* 88px - hero */
+  --text-6xl: 7.5rem;     /* 120px - mega display */
+
+  /* --- Weights --- */
+  --fw-light:    300;  /* @kind font */
+  --fw-regular:  400;  /* @kind font */
+  --fw-medium:   500;  /* @kind font */
+  --fw-semibold: 600;  /* @kind font */
+  --fw-bold:     700;  /* @kind font */
+  --fw-black:    800;  /* @kind font */
+
+  /* --- Line heights --- */
+  --lh-tight:   1.04;  /* @kind font */
+  --lh-snug:    1.18;  /* @kind font */
+  --lh-normal:  1.5;   /* @kind font */
+  --lh-relaxed: 1.65;  /* @kind font */
+
+  /* --- Letter spacing --- */
+  --ls-mega:   0.16em;   /* @kind font */
+  --ls-wide:   0.08em;   /* @kind font */
+  --ls-normal: 0.01em;   /* @kind font */
+  --ls-tight: -0.01em;   /* @kind font */
+
+  /* --- Semantic roles --- */
+  --type-eyebrow-size: var(--text-xs);
+  --type-eyebrow-ls:   var(--ls-wide);
+  --type-body-size:    var(--text-base);
+  --type-body-lh:      var(--lh-relaxed);
+}
+/* ===========================================================================
+   AutoBuses I.C.C. — Spacing, sizing & layout tokens
+   8px base grid.
+   =========================================================================== */
+:root {
+  --space-0:  0;
+  --space-1:  0.25rem;   /* 4 */
+  --space-2:  0.5rem;    /* 8 */
+  --space-3:  0.75rem;   /* 12 */
+  --space-4:  1rem;      /* 16 */
+  --space-5:  1.5rem;    /* 24 */
+  --space-6:  2rem;      /* 32 */
+  --space-7:  2.5rem;    /* 40 */
+  --space-8:  3rem;      /* 48 */
+  --space-9:  4rem;      /* 64 */
+  --space-10: 5rem;      /* 80 */
+  --space-11: 6.5rem;    /* 104 */
+  --space-12: 8rem;      /* 128 */
+
+  /* Layout */
+  --container-max: 1240px;
+  --container-wide: 1440px;
+  --gutter: var(--space-5);
+  --section-y: var(--space-11);
+
+  /* Control sizing (44px min hit target) */
+  --control-h-sm: 36px;
+  --control-h-md: 44px;
+  --control-h-lg: 54px;
+
+  /* Z-index */
+  --z-base: 0;       /* @kind other */
+  --z-raised: 10;    /* @kind other */
+  --z-sticky: 100;   /* @kind other */
+  --z-overlay: 1000; /* @kind other */
+  --z-modal: 1100;   /* @kind other */
+  --z-toast: 1200;   /* @kind other */
+}
+/* ===========================================================================
+   AutoBuses I.C.C. — Effects: radii, borders, shadows, gradients, motion
+   =========================================================================== */
+:root {
+  /* --- Corner radii (brand leans angular; controls stay usable) --- */
+  --radius-xs:   3px;
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-2xl:  32px;
+  --radius-pill: 999px;
+  --radius-card: var(--radius-lg);
+
+  /* --- Border widths --- */
+  --bw-hair: 1px;
+  --bw-thin: 1.5px;
+  --bw-thick: 2px;
+
+  /* --- Shadows (dark theme: depth + gold glow) --- */
+  --shadow-xs:  0 1px 2px rgba(0,0,0,0.4);
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.45);
+  --shadow-md:  0 8px 24px rgba(0,0,0,0.55);
+  --shadow-lg:  0 18px 48px rgba(0,0,0,0.6);
+  --shadow-xl:  0 32px 80px rgba(0,0,0,0.7);
+  --shadow-inset-top: inset 0 1px 0 rgba(255,255,255,0.06);
+
+  /* Gold glows — for active/hero accents */
+  --glow-gold-sm: 0 0 0 1px rgba(217,154,43,0.4), 0 6px 20px rgba(217,154,43,0.25);
+  --glow-gold-md: 0 0 28px rgba(229,169,46,0.4);
+  --glow-gold-lg: 0 0 64px rgba(229,169,46,0.45);
+  --glow-red:     0 0 24px rgba(211,42,42,0.5);
+
+  /* --- Brand gradients --- */
+  /* Metallic gold (vertical bevel like the emblem / wordmark) */
+  --grad-gold: linear-gradient(170deg, #F7DD8A 0%, #EFC451 22%, #D99A2B 60%, #B8801C 100%);   /* @kind color */
+  --grad-gold-soft: linear-gradient(160deg, #EFC451, #C2841E);   /* @kind color */
+  --grad-gold-text: linear-gradient(180deg, #F7E4AE 0%, #EFC451 40%, #D99A2B 100%);   /* @kind color */
+  /* Dark vignette / surface depth */
+  --grad-surface: radial-gradient(120% 80% at 50% 0%, #1A1A1E 0%, #0A0A0B 70%);   /* @kind color */
+  --grad-spotlight: radial-gradient(60% 90% at 50% 35%, rgba(229,169,46,0.18) 0%, rgba(10,10,11,0) 70%);   /* @kind color */
+  /* Image protection scrims */
+  --scrim-bottom: linear-gradient(0deg, rgba(7,7,8,0.95) 0%, rgba(7,7,8,0.55) 40%, rgba(7,7,8,0) 100%);   /* @kind color */
+  --scrim-left:   linear-gradient(90deg, rgba(7,7,8,0.92) 0%, rgba(7,7,8,0.5) 45%, rgba(7,7,8,0) 100%);   /* @kind color */
+  --scrim-radial: radial-gradient(80% 80% at 30% 50%, rgba(7,7,8,0) 0%, rgba(7,7,8,0.85) 100%);   /* @kind color */
+
+  /* --- Motion --- */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);          /* @kind other */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);       /* @kind other */
+  --ease-emphatic: cubic-bezier(0.16, 1, 0.3, 1);      /* @kind other */
+  --dur-fast: 140ms;   /* @kind other */
+  --dur-base: 240ms;   /* @kind other */
+  --dur-slow: 420ms;   /* @kind other */
+
+  /* --- Backdrop blur --- */
+  --blur-glass: blur(14px) saturate(140%);   /* @kind other */
+}
+/* ===========================================================================
+   AutoBuses I.C.C. — Base layer
+   Element defaults + a few brand utility classes used across cards & kits.
+   =========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--surface-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--lh-normal);
+  font-weight: var(--fw-regular);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5 { margin: 0; font-weight: var(--fw-bold); line-height: var(--lh-tight); }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font-family: inherit; }
+
+::selection { background: rgba(229,169,46,0.3); color: var(--white); }
+
+/* --- Brand utility classes --- */
+
+/* Metallic gold text */
+.icc-gold-text {
+  background: var(--grad-gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Wide display wordmark treatment */
+.icc-wordmark {
+  font-family: var(--font-display);
+  letter-spacing: var(--ls-mega);
+  text-transform: uppercase;
+}
+
+/* Eyebrow / kicker label */
+.icc-eyebrow {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--brand-bright);
+}
+
+/* Condensed punch headline */
+.icc-headline {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-black);
+  text-transform: uppercase;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-normal);
+}
+
+/* Circuit-trace decoration line (signature motif) — horizontal with node */
+.icc-trace {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--brand);
+}
+.icc-trace::before {
+  content: "";
+  width: 44px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--brand));
+}
+.icc-trace::after {
+  content: "";
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--brand-bright);
+  box-shadow: 0 0 8px var(--brand-bright);
+}
+
+/* Hazard / chevron tick row (from promo footers) */
+.icc-ticks {
+  display: inline-flex;
+  gap: 4px;
+}
+.icc-ticks > span {
+  width: 14px; height: 4px;
+  background: var(--brand);
+  transform: skewX(-28deg);
+  opacity: 0.85;
+}
+.icc-ticks > span:nth-child(2) { opacity: 0.6; }
+.icc-ticks > span:nth-child(3) { opacity: 0.35; }
+/* ===========================================================================
+   AutoBuses I.C.C. — Component classes
+   Shared visual layer for both the React components (thin className wrappers)
+   and static UI-kit / slide markup. Class prefix: .icc-
+   =========================================================================== */
+
+/* ---------------------------------------------------------------- Button -- */
+.icc-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+  height:var(--control-h-md);padding:0 1.5em;border:1.5px solid transparent;
+  font-family:var(--font-heading);font-weight:700;font-size:14px;
+  letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;
+  border-radius:var(--radius-pill);cursor:pointer;user-select:none;
+  transition:transform var(--dur-fast) var(--ease-out),
+             box-shadow var(--dur-base) var(--ease-out),
+             background var(--dur-base) var(--ease-out),
+             border-color var(--dur-base) var(--ease-out),
+             color var(--dur-base) var(--ease-out);
+}
+.icc-btn:active{transform:translateY(1px) scale(.985);}
+.icc-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ring);}
+.icc-btn[disabled],.icc-btn[aria-disabled="true"]{opacity:.4;pointer-events:none;}
+.icc-btn--sm{height:var(--control-h-sm);font-size:12.5px;padding:0 1.15em;}
+.icc-btn--lg{height:var(--control-h-lg);font-size:15px;padding:0 1.9em;}
+.icc-btn--block{display:flex;width:100%;}
+.icc-btn--primary{background:var(--grad-gold);color:var(--text-on-gold);box-shadow:var(--glow-gold-sm);}
+.icc-btn--primary:hover{box-shadow:var(--glow-gold-md);transform:translateY(-1px);}
+.icc-btn--dark{background:var(--ink-800);color:var(--text-primary);border-color:var(--border-default);}
+.icc-btn--dark:hover{background:var(--ink-700);border-color:var(--border-gold);}
+.icc-btn--outline{background:transparent;color:var(--brand-bright);border-color:var(--border-gold);}
+.icc-btn--outline:hover{background:rgba(229,169,46,.1);border-color:var(--brand);}
+.icc-btn--ghost{background:transparent;color:var(--text-secondary);}
+.icc-btn--ghost:hover{color:var(--brand-bright);background:rgba(255,255,255,.04);}
+.icc-btn__ic{display:inline-flex;width:1.15em;height:1.15em;}
+.icc-btn__ic svg{width:100%;height:100%;}
+
+/* ----------------------------------------------------------------- Badge -- */
+.icc-badge{
+  display:inline-flex;align-items:center;gap:.4em;
+  font-family:var(--font-heading);font-weight:700;font-size:11px;
+  letter-spacing:.06em;text-transform:uppercase;line-height:1;
+  padding:.45em .7em;border-radius:var(--radius-sm);border:1px solid transparent;white-space:nowrap;
+}
+.icc-badge--gold{background:var(--grad-gold);color:var(--text-on-gold);}
+.icc-badge--soft{background:rgba(229,169,46,.14);color:var(--brand-bright);border-color:var(--border-gold);}
+.icc-badge--dark{background:var(--ink-800);color:var(--text-secondary);border-color:var(--border-default);}
+.icc-badge--red{background:var(--red-500);color:#fff;}
+.icc-badge--dot::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;}
+
+/* -------------------------------------------------------------- SpecChip -- */
+.icc-spec{
+  display:inline-flex;align-items:center;gap:.5em;
+  font-family:var(--font-body);font-size:13px;font-weight:500;
+  color:var(--text-secondary);padding:.4em .75em;
+  background:var(--ink-850);border:1px solid var(--border-subtle);
+  border-radius:var(--radius-sm);white-space:nowrap;line-height:1;
+}
+.icc-spec__ic{display:inline-flex;width:15px;height:15px;color:var(--brand);flex:none;}
+.icc-spec__ic svg{width:100%;height:100%;}
+.icc-spec b{color:var(--text-primary);font-weight:600;}
+
+/* --------------------------------------------------------------- Eyebrow -- */
+.icc-eyebrow{
+  display:inline-flex;align-items:center;gap:.7em;
+  font-family:var(--font-heading);font-weight:600;font-size:12px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--brand-bright);
+}
+.icc-eyebrow--line .icc-eyebrow__line{
+  width:34px;height:2px;flex:none;display:block;
+  background:linear-gradient(90deg,transparent,var(--brand));
+}
+.icc-eyebrow--line .icc-eyebrow__node{
+  width:5px;height:5px;border-radius:50%;flex:none;display:block;
+  background:var(--brand-bright);box-shadow:0 0 8px var(--brand-bright);
+}
+.icc-eyebrow--center{justify-content:center;}
+
+/* ------------------------------------------------------------------ Card -- */
+.icc-card{
+  background:var(--surface-card);border:1px solid var(--border-subtle);
+  border-radius:var(--radius-card);overflow:hidden;
+  transition:border-color var(--dur-base) var(--ease-out),
+             transform var(--dur-base) var(--ease-out),
+             box-shadow var(--dur-base) var(--ease-out);
+}
+.icc-card--hover:hover{border-color:var(--border-gold);transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.icc-card--glow{box-shadow:var(--glow-gold-sm);border-color:var(--border-gold);}
+.icc-card__body{padding:var(--space-5);}
+
+/* ------------------------------------------------------------- StatBlock -- */
+.icc-stat{display:flex;flex-direction:column;gap:.25em;}
+.icc-stat__value{font-family:var(--font-heading);font-weight:800;font-size:var(--text-2xl);line-height:1;color:var(--text-primary);}
+.icc-stat__value .u{color:var(--brand);}
+.icc-stat__label{font-size:var(--text-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);font-weight:500;}
+
+/* ----------------------------------------------------------------- Input -- */
+.icc-field{display:flex;flex-direction:column;gap:.4em;}
+.icc-field__label{font-size:var(--text-sm);font-weight:600;color:var(--text-secondary);}
+.icc-input{
+  height:var(--control-h-md);width:100%;padding:0 .9em;
+  background:var(--ink-850);color:var(--text-primary);
+  border:1.5px solid var(--border-default);border-radius:var(--radius-sm);
+  font-family:var(--font-body);font-size:14px;
+  transition:border-color var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out);
+}
+.icc-input::placeholder{color:var(--text-disabled);}
+.icc-input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--ring);}
+.icc-input--lg{height:var(--control-h-lg);font-size:15px;}
+textarea.icc-input{height:auto;padding:.7em .9em;resize:vertical;line-height:1.5;}
+.icc-select{appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23D99A2B' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right .9em center;padding-right:2.4em;cursor:pointer;}
+
+/* ------------------------------------------------------------- Accordion -- */
+.icc-acc{border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--surface-card);overflow:hidden;}
+.icc-acc + .icc-acc{margin-top:10px;}
+.icc-acc__head{display:flex;align-items:center;justify-content:space-between;gap:1em;
+  width:100%;padding:1em 1.15em;background:none;border:none;cursor:pointer;text-align:left;
+  font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text-primary);}
+.icc-acc__head:hover{color:var(--brand-bright);}
+.icc-acc__icon{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--border-gold);color:var(--brand);transition:transform var(--dur-base) var(--ease-out);}
+.icc-acc[data-open="true"]{border-color:var(--border-gold);}
+.icc-acc[data-open="true"] .icc-acc__head{color:var(--brand-bright);}
+.icc-acc[data-open="true"] .icc-acc__icon{transform:rotate(45deg);background:var(--grad-gold);color:var(--text-on-gold);border-color:transparent;}
+.icc-acc__body{padding:0 1.15em 1.15em;color:var(--text-secondary);font-size:14px;line-height:1.6;}
+
+/* --------------------------------------------------------- Tabs (pills) -- */
+.icc-tabs{display:inline-flex;gap:4px;padding:4px;background:var(--ink-850);border:1px solid var(--border-subtle);border-radius:var(--radius-pill);}
+.icc-tab{appearance:none;border:none;background:none;cursor:pointer;
+  font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--text-muted);padding:.5em 1.1em;border-radius:var(--radius-pill);transition:all var(--dur-base) var(--ease-out);}
+.icc-tab:hover{color:var(--text-secondary);}
+.icc-tab[aria-selected="true"]{background:var(--grad-gold);color:var(--text-on-gold);}
+
+/* ----------------------------------------------------------- VehicleCard -- */
+.icc-vehicle{display:flex;flex-direction:column;background:var(--surface-card);
+  border:1px solid var(--border-subtle);border-radius:var(--radius-card);overflow:hidden;
+  transition:border-color var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out);}
+.icc-vehicle:hover{border-color:var(--border-gold);transform:translateY(-5px);box-shadow:var(--shadow-lg);}
+.icc-vehicle__media{position:relative;aspect-ratio:16/10;background:#000;overflow:hidden;}
+.icc-vehicle__media img{width:100%;height:100%;object-fit:cover;transition:transform var(--dur-slow) var(--ease-out);}
+.icc-vehicle:hover .icc-vehicle__media img{transform:scale(1.05);}
+.icc-vehicle__tag{position:absolute;top:12px;left:12px;}
+.icc-vehicle__body{padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-4);}
+.icc-vehicle__name{font-family:var(--font-heading);font-weight:800;text-transform:uppercase;font-size:var(--text-lg);color:var(--text-primary);line-height:1.05;}
+.icc-vehicle__sub{font-size:var(--text-sm);color:var(--text-muted);margin-top:2px;}
+.icc-vehicle__specs{display:flex;flex-wrap:wrap;gap:8px;}
+.icc-vehicle__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:var(--space-2);}
+.icc-vehicle__price small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);}
+.icc-vehicle__price b{font-family:var(--font-heading);font-weight:800;font-size:var(--text-lg);color:var(--brand-bright);}
+
+/* ----------------------------------------------------------- FeatureTile -- */
+.icc-feature{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-5);
+  background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-card);
+  transition:border-color var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out);}
+.icc-feature:hover{border-color:var(--border-gold);transform:translateY(-3px);}
+.icc-feature__ic{width:46px;height:46px;border-radius:var(--radius-md);display:grid;place-items:center;
+  background:rgba(229,169,46,.12);border:1px solid var(--border-gold);color:var(--brand-bright);}
+.icc-feature__ic svg{width:24px;height:24px;}
+.icc-feature__title{font-family:var(--font-heading);font-weight:700;text-transform:uppercase;font-size:var(--text-md);color:var(--text-primary);letter-spacing:.02em;}
+.icc-feature__desc{font-size:var(--text-sm);line-height:1.6;color:var(--text-secondary);}
+
+/* ----------------------------------------------------------- Testimonial -- */
+.icc-quote{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-6);
+  background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-card);position:relative;}
+.icc-quote__mark{font-family:Georgia,serif;font-size:64px;line-height:.6;color:var(--brand);opacity:.5;height:24px;}
+.icc-quote__text{font-size:var(--text-md);line-height:1.6;color:var(--text-primary);}
+.icc-quote__person{display:flex;align-items:center;gap:12px;}
+.icc-quote__avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border-gold);background:var(--ink-700);flex:none;}
+.icc-quote__name{font-weight:600;font-size:var(--text-sm);color:var(--text-primary);}
+.icc-quote__role{font-size:var(--text-xs);color:var(--text-muted);}
+/* ===========================================================================
+   AutoBuses I.C.C. — Marketing site UI kit · page layout
+   Uses the design-system tokens & component classes (styles.css).
+   This file only handles page-level composition for the website surface.
+   =========================================================================== */
+
+.site { background: var(--surface-base); color: var(--text-primary); overflow-x: hidden; }
+.container { max-width: var(--container-max); margin: 0 auto; padding-inline: clamp(20px, 4vw, 40px); }
+.section { padding-block: clamp(56px, 8vw, var(--space-11)); }
+.section--tight { padding-block: clamp(40px, 6vw, 80px); }
+
+/* section heads */
+.sec-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
+.sec-head__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.sec-title { font-family: var(--font-heading); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(28px, 4vw, 44px); line-height: 1; letter-spacing: .01em; }
+.sec-title .gold { color: var(--brand); }
+.sec-sub { max-width: 52ch; color: var(--text-secondary); font-size: 15px; line-height: 1.6; }
+
+/* ----- Top bar ----- */
+.nav { position: sticky; top: 0; z-index: var(--z-sticky);
+  backdrop-filter: var(--blur-glass); -webkit-backdrop-filter: var(--blur-glass);
+  background: rgba(10,10,11,.72); border-bottom: 1px solid var(--border-subtle); }
+.nav__inner { display: flex; align-items: center; gap: 28px; height: 72px; }
+.nav__brand { display: flex; align-items: center; gap: 12px; flex: none; }
+.nav__brand img { height: 30px; width: auto; }
+.nav__wm { font-family: var(--font-display); font-size: 15px; letter-spacing: .14em; line-height: 1; }
+.nav__wm small { display: block; font-family: var(--font-body); font-size: 8px; letter-spacing: .3em; color: var(--brand); margin-top: 3px; }
+.nav__links { display: flex; gap: 26px; margin-left: 12px; }
+.nav__links a { font-family: var(--font-heading); font-weight: 600; font-size: 13px; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--text-secondary); transition: color var(--dur-base) var(--ease-out); position: relative; padding-block: 6px; }
+.nav__links a:hover, .nav__links a.is-active { color: var(--brand-bright); }
+.nav__links a.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--grad-gold); }
+.nav__right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.nav__icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--border-default); color: var(--text-secondary); cursor: pointer; background: none;
+  transition: all var(--dur-base) var(--ease-out); }
+.nav__icon:hover { border-color: var(--border-gold); color: var(--brand-bright); }
+.nav__burger { display: none; }
+
+/* ----- Hero ----- */
+.hero { position: relative; min-height: clamp(560px, 82vh, 820px); display: flex; align-items: center;
+  overflow: hidden; background: var(--surface-base); }
+.hero__media { position: absolute; inset: 0; }
+.hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
+.hero__scrim { position: absolute; inset: 0; background: var(--scrim-left); }
+.hero__scrim2 { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7,7,8,.9), rgba(7,7,8,0) 38%); }
+.hero__glow { position: absolute; inset: 0; background: var(--grad-spotlight); mix-blend-mode: screen; }
+.hero__content { position: relative; z-index: 2; max-width: 620px; }
+.hero__title { font-family: var(--font-heading); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(44px, 7vw, 86px); line-height: .94; letter-spacing: .005em; margin: 18px 0 0; }
+.hero__title .gold { color: var(--brand); display: block; }
+.hero__sub { margin-top: 22px; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.6; color: var(--text-secondary); max-width: 46ch; }
+.hero__cta { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
+.hero__wordmark { position: absolute; right: -2%; bottom: 6%; z-index: 1; font-family: var(--font-display);
+  font-size: clamp(80px, 16vw, 240px); letter-spacing: .08em; color: rgba(255,255,255,.04); line-height: 1; pointer-events: none; user-select: none; }
+
+/* circuit decoration */
+.circuit-deco { position: absolute; z-index: 1; opacity: .5; pointer-events: none; }
+
+/* ----- Brand / chassis strip ----- */
+.strip { border-block: 1px solid var(--border-subtle); background: var(--surface); }
+.strip__inner { display: flex; align-items: center; gap: 40px; padding-block: 26px; flex-wrap: wrap; justify-content: center; }
+.strip__label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+.strip__logo { font-family: var(--font-heading); font-weight: 700; font-size: 18px; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--ink-500); transition: color var(--dur-base) var(--ease-out); }
+.strip__logo:hover { color: var(--text-secondary); }
+
+/* ----- Intro + stats ----- */
+.intro { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.intro__title { font-family: var(--font-heading); font-weight: 800; text-transform: uppercase; font-size: clamp(30px, 4vw, 48px); line-height: 1; }
+.intro__body { color: var(--text-secondary); font-size: 16px; line-height: 1.7; }
+.intro__body .hl { color: var(--brand-bright); font-weight: 600; }
+.stats-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 30px;
+  padding-top: 30px; border-top: 1px solid var(--border-subtle); }
+
+/* ----- Fleet grid ----- */
+.fleet-filter { display: flex; gap: 8px; flex-wrap: wrap; }
+.fleet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+/* ----- Feature showcase ----- */
+.feature-wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.feature-media { position: relative; border-radius: var(--radius-xl); overflow: hidden; aspect-ratio: 4/5; border: 1px solid var(--border-subtle); }
+.feature-media img { width: 100%; height: 100%; object-fit: cover; }
+.feature-media__scrim { position: absolute; inset: 0; background: var(--scrim-bottom); }
+.feature-media__cap { position: absolute; left: 22px; bottom: 20px; z-index: 2; }
+.feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ----- Gallery rail ----- */
+.rail { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.rail::-webkit-scrollbar { height: 6px; }
+.rail::-webkit-scrollbar-thumb { background: var(--ink-700); border-radius: 99px; }
+.rail__item { flex: 0 0 clamp(280px, 38vw, 440px); scroll-snap-align: start; position: relative;
+  border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16/10; border: 1px solid var(--border-subtle); }
+.rail__item img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease-out); }
+.rail__item:hover img { transform: scale(1.06); }
+.rail__cap { position: absolute; inset: auto 0 0 0; padding: 30px 18px 16px; background: var(--scrim-bottom);
+  font-family: var(--font-heading); font-weight: 700; text-transform: uppercase; font-size: 15px; }
+
+/* ----- Process ----- */
+.process { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.step { padding: 22px 18px; background: var(--surface-card); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md); position: relative; transition: border-color var(--dur-base) var(--ease-out); }
+.step:hover { border-color: var(--border-gold); }
+.step__n { font-family: var(--font-display); font-size: 13px; color: var(--brand); letter-spacing: .1em; }
+.step__t { font-family: var(--font-heading); font-weight: 700; text-transform: uppercase; font-size: 16px; margin-top: 14px; }
+.step__d { font-size: 13px; color: var(--text-muted); line-height: 1.55; margin-top: 8px; }
+
+/* ----- Testimonials ----- */
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+/* ----- FAQ ----- */
+.faq-wrap { display: grid; grid-template-columns: .9fr 1.3fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+
+/* ----- CTA band ----- */
+.cta-band { position: relative; border-radius: var(--radius-2xl); overflow: hidden;
+  padding: clamp(40px, 6vw, 72px); border: 1px solid var(--border-gold); background:
+    linear-gradient(120deg, rgba(229,169,46,.14), rgba(10,10,11,.2)), var(--surface-card); }
+.cta-band__glow { position: absolute; inset: 0; background: var(--grad-spotlight); pointer-events: none; }
+
+/* ----- Footer ----- */
+.footer { border-top: 1px solid var(--border-subtle); background: var(--surface); }
+.footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.4fr; gap: 40px; padding-block: 56px; }
+.footer__brand img { height: 34px; }
+.footer__col h5 { font-family: var(--font-heading); font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: .08em; color: var(--text-primary); margin-bottom: 16px; }
+.footer__col a, .footer__col p { display: block; color: var(--text-muted); font-size: 14px; line-height: 2; transition: color var(--dur-base) var(--ease-out); }
+.footer__col a:hover { color: var(--brand-bright); }
+.footer__bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding-block: 22px; border-top: 1px solid var(--border-subtle); flex-wrap: wrap; }
+.footer__bottom span { font-size: 12px; color: var(--text-disabled); }
+.social { display: flex; gap: 10px; }
+.social a { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--border-default); color: var(--text-secondary); transition: all var(--dur-base) var(--ease-out); }
+.social a:hover { border-color: var(--border-gold); color: var(--brand-bright); }
+
+/* ----- Quote modal ----- */
+.modal-backdrop { position: fixed; inset: 0; z-index: var(--z-modal); background: rgba(5,5,6,.72);
+  backdrop-filter: blur(6px); display: grid; place-items: center; padding: 24px; }
+.modal { width: min(520px, 100%); background: var(--surface-raised); border: 1px solid var(--border-gold);
+  border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); overflow: hidden; }
+.modal__head { display: flex; align-items: center; justify-content: space-between; padding: 22px 24px; border-bottom: 1px solid var(--border-subtle); }
+.modal__title { font-family: var(--font-heading); font-weight: 800; text-transform: uppercase; font-size: 22px; }
+.modal__close { background: none; border: none; color: var(--text-muted); cursor: pointer; width: 32px; height: 32px; border-radius: 50%; }
+.modal__close:hover { color: var(--brand-bright); background: rgba(255,255,255,.05); }
+.modal__body { padding: 24px; display: grid; gap: 16px; }
+.modal__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ----- responsive ----- */
+@media (max-width: 1000px) {
+  .nav__links { display: none; }
+  .nav__burger { display: grid; }
+  .intro, .feature-wrap, .faq-wrap { grid-template-columns: 1fr; }
+  .fleet-grid, .quotes { grid-template-columns: 1fr 1fr; }
+  .stats-row { grid-template-columns: repeat(3, 1fr); }
+  .process { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .fleet-grid, .quotes, .feature-list, .process, .modal__row, .footer__grid { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .footer__grid { gap: 28px; }
+}
+
+/* ===========================================================================
+   Astro port — extras (mobile menu + interactive active states)
+   =========================================================================== */
+.nav__mobile{display:none;flex-direction:column;padding:8px 20px 18px;border-top:1px solid var(--border-subtle);background:rgba(10,10,11,.96);}
+.nav__mobile a{font-family:var(--font-heading);font-weight:600;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-secondary);padding:12px 0;border-bottom:1px solid var(--border-subtle);}
+.nav__mobile a:hover{color:var(--brand-bright);}
+@media (max-width:1000px){ .nav__mobile:not([hidden]){display:flex;} }
+
+/* Feature showcase active tile */
+.icc-feature[aria-selected="true"]{border-color:var(--border-gold-strong);background:rgba(229,169,46,.07);}
+
+/* Feature media uses 4/5 ratio from site.css; keep image swap smooth */
+.feature-media img{transition:opacity var(--dur-base) var(--ease-out);}
+
+/* Modal: ensure [hidden] wins over display:grid (same-specificity source order) */
+.modal-backdrop[hidden]{display:none;}
+.modal__body[hidden]{display:none;}
+
+/* ===========================================================================
+   Nosotros — page header, misión/visión, timeline
+   =========================================================================== */
+.page-head{position:relative;padding:clamp(96px,14vw,160px) 0 clamp(40px,6vw,72px);overflow:hidden;background:var(--grad-surface);border-bottom:1px solid var(--border-subtle);}
+.page-head__glow{position:absolute;inset:0;background:var(--grad-spotlight);pointer-events:none;}
+.page-head .container{position:relative;z-index:1;}
+.page-head__title{font-family:var(--font-heading);font-weight:800;text-transform:uppercase;font-size:clamp(38px,6vw,72px);line-height:.96;letter-spacing:.005em;margin-top:18px;}
+.page-head__title .gold{color:var(--brand);}
+.page-head__sub{margin-top:20px;max-width:54ch;font-size:clamp(15px,1.4vw,18px);line-height:1.65;color:var(--text-secondary);}
+
+/* Misión / Visión */
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.mv-card__ic{width:54px;height:54px;border-radius:var(--radius-md);display:grid;place-items:center;background:rgba(229,169,46,.12);border:1px solid var(--border-gold);color:var(--brand-bright);margin-bottom:18px;}
+.mv-card__title{font-family:var(--font-heading);font-weight:800;text-transform:uppercase;font-size:var(--text-xl);line-height:1;margin-bottom:14px;}
+.mv-card__title .gold{color:var(--brand);}
+.mv-card__text{color:var(--text-secondary);font-size:15.5px;line-height:1.75;}
+
+/* Timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative;}
+.timeline::before{content:"";position:absolute;left:140px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(180deg,transparent,var(--border-gold) 8%,var(--border-gold) 92%,transparent);}
+.tl-item{position:relative;display:grid;grid-template-columns:140px 1fr;gap:36px;padding-bottom:32px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-marker{display:flex;align-items:flex-start;justify-content:flex-end;padding-right:6px;}
+.tl-year{font-family:var(--font-display);font-size:clamp(20px,2vw,26px);letter-spacing:.06em;color:var(--brand);line-height:1;padding-top:18px;}
+.tl-item::before{content:"";position:absolute;left:135px;top:24px;width:12px;height:12px;border-radius:50%;
+  background:var(--brand-bright);box-shadow:0 0 12px var(--brand-bright);border:2px solid var(--surface);z-index:1;}
+.tl-card{display:grid;grid-template-columns:200px 1fr;overflow:hidden;}
+.tl-card__media{position:relative;aspect-ratio:auto;overflow:hidden;background:#000;}
+.tl-card__media img{width:100%;height:100%;object-fit:cover;transition:transform var(--dur-slow) var(--ease-out);}
+.tl-card:hover .tl-card__media img{transform:scale(1.05);}
+.tl-card__body{padding:var(--space-5);display:flex;flex-direction:column;justify-content:center;gap:8px;}
+.tl-card__year{display:none;font-family:var(--font-display);font-size:18px;letter-spacing:.06em;color:var(--brand);}
+.tl-card__text{color:var(--text-secondary);font-size:15px;line-height:1.7;}
+
+@media (max-width:1000px){
+  .mv-grid{grid-template-columns:1fr;}
+}
+@media (max-width:760px){
+  .timeline::before,.tl-item::before{display:none;}
+  .tl-item{grid-template-columns:1fr;gap:12px;}
+  .tl-marker{display:none;}
+  .tl-card{grid-template-columns:1fr;}
+  .tl-card__media{aspect-ratio:16/10;}
+  .tl-card__year{display:block;}
+}
